@@ -20,10 +20,10 @@ Press w for web or use a compatible Expo Go client. Choose Open demo. The web la
 
 ## Scope
 
-Sample people, follower counts and notifications are simulated. Messages are local and never delivered to another user. External demo images require internet access. Authentication, cloud sync, monitoring and signed store releases are not configured. The EAS profiles are build configuration only.
+Sample people, follower counts and notifications are simulated. Messages are local and never delivered to another user. External demo images require internet access. The local demo does not use authentication or cloud sync. Monitoring and signed store releases are not configured. The EAS profiles are build configuration only.
 
 Course reference: https://www.youtube.com/watch?v=FegYRu-swbA
 
 ## Cloud preview
 
-See [CLOUD.md](CLOUD.md) for the separate Clerk and Convex entry, its setup requirements, data handling and limits. Run the local handler tests with `node --test cloud.test.mjs`. The EAS preview profile targets an Android APK.
+See [CLOUD.md](CLOUD.md) for Clerk and Convex configuration, its setup requirements, data handling and limits. Run the local handler tests with `node --test cloud.test.mjs`. The EAS preview profile targets an Android APK.

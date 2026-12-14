@@ -1,16 +1,14 @@
 # Optional cloud preview
 
-The default entry remains the offline demo. Cloud.js is a separate Expo entry for testing email accounts, a shared photo feed, likes, author deletion and live one-to-one conversations. Demo data is never migrated. Cloud features need Clerk and Convex accounts and an internet connection.
+Cloud.js selects the local demo when either public setting is missing. With both settings it enables the cloud preview for testing email accounts, a shared photo feed, likes, author deletion and live one-to-one conversations. Demo data is never migrated. Cloud features need Clerk and Convex accounts and an internet connection.
 
 ## Prepare a development environment
 
 1. In a development Clerk application, enable email/password with email code verification. Create the Convex JWT template named `convex`. Use an email-only registration policy with no extra required fields. This preview does not handle MFA or password resets.
-2. Install the SDKs in a development checkout of this Expo 54 project.
+2. Install the locked dependencies in an Expo 54 checkout. Use the included development SDK versions for testing only. Some Clerk packages declare a newer React peer range than the React 19.1.0 version supplied with this Expo project.
 
 ```sh
 npm ci
-npx expo install expo-secure-store expo-auth-session expo-web-browser expo-crypto expo-linking expo-constants
-npm install @clerk/expo@~3.1.0 convex@1 base64-js
 npx convex dev
 ```
 
@@ -19,15 +17,14 @@ npx convex dev
 5. In another terminal, run the cloud entry.
 
 ```sh
-npm pkg set main=Cloud.js
 npx expo start --clear
 ```
 
-To restore the local-only entry, run `npm pkg set main=node_modules/expo/AppEntry.js` and restart Metro. The original entry also works without installing cloud dependencies.
+For local demo mode, leave the public settings unset and restart Metro. If cloud mode is configured, the sign-in screen also includes a local demo button.
 
 ## Verify before release
 
-Run `node --test cloud.test.mjs` and `npx tsc --noEmit`. Tests use a fake DB and do not validate live credentials, schema enforcement, bundling or subscriptions. With two separate devices, create test accounts and verify the second sees a new photo and like without refreshing. Test messages both ways. A third account must not see that conversation. Sign out on each device.
+Run `npm test` and `npm run check`. Tests use a fake DB and do not validate live credentials, schema enforcement, bundling or subscriptions. With two separate devices, create test accounts and verify the second sees a new photo and like without refreshing. Test messages both ways. A third account must not see that conversation. Sign out on each device.
 
 ## Data and limits
 

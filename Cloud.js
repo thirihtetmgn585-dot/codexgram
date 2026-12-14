@@ -13,7 +13,7 @@ import Demo from "./App";
 
 const url=process.env.EXPO_PUBLIC_CONVEX_URL;
 const key=process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
-const client=url ? new ConvexReactClient(url) : null;
+const client=url && key ? new ConvexReactClient(url) : null;
 const api=anyApi.social;
 const s=StyleSheet.create({
   page:{flex:1,backgroundColor:"#f6f7fc",paddingTop:Platform.OS==="android"?32:0},
@@ -95,7 +95,7 @@ function Feed(){
       <Picture id={p.photo}/>
       {!!p.caption&&<Text>{p.caption}</Text>}
       <View style={s.row}>
-        <Button quiet={!p.liked} disabled={busy} title={(p.liked?"♥ ":"♡ ")+p.count} onPress={()=>run(()=>heart({id:p.id}))}/>
+        <Button quiet={!p.liked} disabled={busy} title={(p.liked?"Unlike · ":"Like · ")+p.count} onPress={()=>run(()=>heart({id:p.id}))}/>
         {p.mine&&<Button quiet disabled={busy} title={confirm===p.id?"Confirm delete":"Delete"} onPress={()=>confirm===p.id?run(()=>remove({id:p.id})):ask(p.id)}/>}
         {confirm===p.id&&<Button quiet title="Cancel" onPress={()=>ask(null)}/>}
       </View>
@@ -163,19 +163,19 @@ function Community(){
   </ScrollView>;
 }
 function Gate({demo}){
-  const {isSignedIn,isLoaded,signOut}=useAuth();
+  const {isSignedIn,isLoaded,signOut,userId}=useAuth();
   const {isAuthenticated,isLoading}=useConvexAuth();
   if(!isLoaded)return <Text>Loading account…</Text>;
   if(!isSignedIn)return <Login demo={demo}/>;
   if(!isAuthenticated)return <View style={s.card}><Text>{isLoading?"Connecting…":"Check the Clerk Convex token template and issuer."}</Text>
     <Button title="Sign out" onPress={()=>signOut()}/></View>;
-  return <Community/>;
+  return <Community key={userId}/>;
 }
 function Root(){
   const {height}=useWindowDimensions();
   const [local,setLocal]=useState(false);
   if(!client||!key)return <Demo/>;
-  if(local)return <View style={{height}}><Button quiet title="Return to cloud" onPress={()=>setLocal(false)}/><View style={{flex:1,overflow:"hidden"}}><Demo/></View></View>;
+  if(local)return <View style={{height}}><Demo/><View style={{position:"absolute",right:8,top:Platform.OS==="web"?10:48}}><Button quiet title="Cloud" onPress={()=>setLocal(false)}/></View></View>;
   return <ClerkProvider publishableKey={key} tokenCache={Platform.OS==="web"?undefined:tokenCache}>
     <ConvexProviderWithClerk client={client} useAuth={useAuth}>
       <SafeAreaView style={[s.page,Platform.OS==="web"&&{height,maxHeight:height}]}><Gate demo={()=>setLocal(true)}/></SafeAreaView>
