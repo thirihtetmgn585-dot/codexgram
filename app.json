@@ -5,8 +5,20 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": { "backgroundColor": "#ffffff" },
-    "android": { "package": "com.codexgram.app" },
-    "ios": { "bundleIdentifier": "com.codexgram.app" }
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "package": "com.codexgram.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.codexgram.app"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c379c796-2289-4fed-ab37-369d09b63e0c"
+      }
+    },
+    "owner": "thiri-codexgram"
   }
 }
