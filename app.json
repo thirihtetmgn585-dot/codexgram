@@ -19,6 +19,7 @@
         "projectId": "c379c796-2289-4fed-ab37-369d09b63e0c"
       }
     },
-    "owner": "thiri-codexgram"
+    "owner": "thiri-codexgram",
+    "plugins": ["./withAppCheckPods.js"]
   }
 }
