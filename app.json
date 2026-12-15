@@ -20,6 +20,6 @@
       }
     },
     "owner": "thiri-codexgram",
-    "plugins": ["./withAppCheckPods.js"]
+    "plugins": ["./withAppCheckPods.js", "./withAndroidPackaging.js"]
   }
 }
